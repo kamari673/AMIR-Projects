@@ -1,21 +1,37 @@
 # AMIR Projects
 
-A collection of practical software projects by Amir, a Computer Engineering student interested in Python, automation, AI, and computer networking.
+A public portfolio of practical software projects by **Amir Hossein Kamari**, a Computer Engineering student focused on software development, automation, and backend systems.
 
-## Featured project: AMIR Music Collection
+## Featured Project — AMIR Music Collection
 
-A Telegram-based music submission and scheduled publishing system. The project separates incoming bot interactions from the scheduled publisher and uses Upstash Redis as a persistent queue.
+A Telegram-based music submission and scheduled publishing system. It separates incoming bot interactions from scheduled publishing and uses Upstash Redis as a persistent queue.
+
+### How It Works
+
+1. An authorized administrator submits audio through the Telegram bot.
+2. The bot stores the queued message reference in Redis.
+3. A separate scheduler retrieves the next queued item.
+4. The scheduler publishes it to the configured Telegram channel.
 
 ### Architecture
 
-- `bot/index.ts` — Telegram webhook service. Accepts audio submissions from the authorized administrator, queues message references in Redis, and reports queue status.
-- `scheduler/index.ts` — scheduled publisher. Retrieves the next queued item and copies it to the configured Telegram channel.
-- **Upstash Redis** — stores the publishing queue and basic publishing statistics.
-- **Railway** — hosts the bot and the scheduled publisher as separate services.
+| Component | Responsibility |
+|---|---|
+| `bot/index.ts` | Telegram webhook, submission handling, queue management, and health endpoint |
+| `scheduler/index.ts` | Retrieves and publishes queued items |
+| **Upstash Redis** | Persistent queue and basic publishing statistics |
+| **Railway** | Hosts the bot and scheduled publisher as separate services |
+
+### Technology Stack
+
+- TypeScript
+- Telegram Bot API
+- Upstash Redis
+- Railway
 
 ### Configuration
 
-Set the following variables in the hosting platform's environment/secret settings. Never commit real tokens or credentials.
+Configure these variables in the hosting platform's environment/secret settings. **Never commit real credentials or production environment files.**
 
 | Variable | Used by | Purpose |
 |---|---|---|
@@ -26,21 +42,14 @@ Set the following variables in the hosting platform's environment/secret setting
 | `UPSTASH_REDIS_REST_TOKEN` | Bot and scheduler | Redis authentication token |
 | `CHANNEL_ID` | Scheduler | Destination Telegram channel |
 
-### Operational notes
+### Operational Notes
 
-- The bot adds submitted audio to a queue; it does not publish submissions immediately.
-- The scheduler's run frequency is configured separately in Railway.
-- The bot exposes a `/health` endpoint for basic service health checks.
-- The repository contains source code only; deployment secrets and service configuration remain in Railway.
+- Submissions are added to a queue; they are not published immediately.
+- The scheduler's execution frequency is configured separately in Railway.
+- The bot exposes a `/health` endpoint for basic health checks.
+- Source code is stored here; deployment secrets and service configuration remain in Railway.
 
-## Skills and interests
-
-- Programming: Python, TypeScript
-- Automation and API integration
-- Telegram bots and Redis-backed queues
-- Computer networking
-
-## Repository structure
+## Repository Structure
 
 ```text
 AMIR-Projects/
@@ -53,8 +62,10 @@ AMIR-Projects/
 
 ## Security
 
-Do not add API tokens, passwords, private keys, personal identifiers, or production environment files to this repository. Store credentials as environment variables in the deployment platform.
+- Keep API tokens, passwords, private keys, and personal identifiers out of source control.
+- Store secrets in the hosting platform's environment variables.
+- Rotate any credential that is accidentally exposed.
 
 ---
 
-Maintained by Amir.
+Maintained by [Amir Hossein Kamari](https://github.com/kamari673).
