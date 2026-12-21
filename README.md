@@ -2,7 +2,17 @@
 
 A public portfolio of practical software projects by **Amir Hossein Kamari**, a Computer Engineering student focused on software development, automation, and backend systems.
 
-## Featured Project — AMIR Music Collection
+## Featured Projects
+
+### Volleyball Champions — Browser Game
+
+A Persian-language 2D volleyball game built with HTML, CSS, and JavaScript. It features five stages, four selectable characters, an AI opponent, keyboard and touch controls, webcam-based motion tracking, audio effects, scoring, and special attacks.
+
+- **Play online:** https://kamari673.github.io/AMIR-Projects/volleyball-champions/
+- **Source code:** [volleyball-champions](./volleyball-champions)
+- **Documentation:** [Volleyball Champions README](./volleyball-champions/README.md)
+
+### AMIR Music Collection
 
 A Telegram-based music submission and scheduled publishing system. It separates incoming bot interactions from scheduled publishing and uses Upstash Redis as a persistent queue.
 
@@ -57,7 +67,7 @@ AMIR-Projects/
 │   └── index.ts
 ├── scheduler/
 │   └── index.ts
-└── README.md
+├── volleyball-champions/\n│   ├── index.html\n│   └── README.md\n└── README.md
 ```
 
 ## Security
